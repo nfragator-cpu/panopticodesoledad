@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panoptico de la Soledad</title>
+    <style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #5B8F89;
+        color: #000;
+        transition: background-color 0.6s ease;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 60px;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    /* Faro con animación */
+    .header img {
+        width: 100px;
+        height: auto;
+        animation: pulso 1s infinite ease-in-out;
+    }
+
+    .header h1 {
+        font-size: 38px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .input-bar {
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    input {
+        padding: 15px;
+        font-size: 18px;
+        width: 320px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        background-color: #000;
+        color: #fff;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+
+    #resultado {
+        margin-top: 50px;
+        font-size: 22px;
+        color: white;
+        white-space: pre-line;
+        text-align: center;
+        min-height: 80px;
+        transition: opacity 0.6s ease;
+        opacity: 1;
+    }
+
+    /* Animación del faro */
+    @keyframes pulso {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.07); }
+        100% { transform: scale(1); }
+    }
+</style>
+
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <image src="panop.png" alt="Logotipo"></image>
+            <h1>Panóptico de la Soledad</h1>
+        </div>
+
+        <div class="input-bar">
+            <input type="text" id="tema" placeholder="Escribe una palabra (ej: mar)">
+            <button onclick="generarHaiku()">Generar</button>
+        </div>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+
+// =============================
+// 1. Bancos combinatorios
+// =============================
+
+const inicios = [
+    "Silencio en",
+    "Sombras sobre",
+    "Ecos bajo",
+    "Bruma en",
+    "Susurros en",
+    "La noche en",
+    "Viento sobre"
+];
+
+const imagenes = [
+    "olas rotas",
+    "arena fría",
+    "cielos abiertos",
+    "piedras húmedas",
+    "mares dormidos",
+    "espuma antigua",
+    "horizontes vacíos"
+];
+
+const cierres = [
+    "late la distancia",
+    "canta lo invisible",
+    "arde la memoria",
+    "tiembla el vacío",
+    "respira el eco",
+    "cae la sal",
+    "duerme el tiempo"
+];
+
+// =============================
+// 2. Banco temático inteligente
+// =============================
+
+const bancoTematico = {
+    mar: ["olas", "mareas", "abismo", "sal", "espuma"],
+    noche: ["sombras", "luna", "insomnio", "estrellas", "oscuridad"],
+    soledad: ["eco", "ausencia", "vacío", "distancia", "silencio"],
+    viento: ["brisa", "tormenta", "susurro", "corriente", "aire"]
+};
+
+// =============================
+// 3. Función aleatoria
+// =============================
+
+function randomElemento(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
+
+// =============================
+// 4. Generador principal
+// =============================
+
+function generarHaiku() {
+    const tema = document.getElementById("tema").value.trim().toLowerCase();
+    const resultado = document.getElementById("resultado");
+
+    if (tema === "") {
+        resultado.innerText = "Escribe una palabra primero.";
+        return;
+    }
+
+    // Oscurecer ligeramente el fondo
+    document.body.style.transition = "background-color 0.5s ease";
+    document.body.style.backgroundColor = "#4f807a";
+
+    // Selección temática si existe
+    let imagenTematica = bancoTematico[tema] 
+        ? randomElemento(bancoTematico[tema])
+        : randomElemento(imagenes);
+
+    const linea1 = `${randomElemento(inicios)} el ${tema}`;
+    const linea2 = imagenTematica;
+    const linea3 = randomElemento(cierres);
+
+    // Animación línea por línea
+    resultado.innerHTML = "";
+    resultado.style.opacity = 0;
+
+    setTimeout(() => {
+        resultado.innerHTML = linea1;
+        resultado.style.opacity = 1;
+    }, 300);
+
+    setTimeout(() => {
+        resultado.innerHTML += "<br>" + linea2;
+    }, 900);
+
+    setTimeout(() => {
+        resultado.innerHTML += "<br>" + linea3;
+    }, 1500);
+
+}
+
+</script>
